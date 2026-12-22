@@ -10,6 +10,10 @@ as the app grows, and delete the parts of this file that stop applying.
 
 ## Working here
 
+**Before you add a feature, read [Best Practice](https://docs.laioutr.com/apps/app-development/best-practice)
+and [Coding Standards](https://docs.laioutr.com/apps/app-development/coding-standards).** They hold the
+conventions every Laioutr app follows; this file only repeats the ones that are easiest to miss.
+
 **Run `pnpm dev:prepare` before lint or typecheck.** `tsconfig.json` extends `./.nuxt/tsconfig.json`,
 which that command generates. Without it the import resolver cannot read any path and lint reports
 every import as unresolved — hundreds of errors that are pure artifact.
