@@ -38,6 +38,28 @@ them — a shape that feels wrong belongs upstream, not patched locally.
 
 ## Rules
 
+### Client-server interactions are Orchestr actions
+
+When the browser asks the server to do something (submit a form, sign up, book, save), define an action
+token, write its `*.action.ts` handler and call it with `useMutationAction`. This holds even when the
+handler only forwards to an external service such as a CRM. Never register your own server route and
+`$fetch` it from a component. Data a page shows comes from a query.
+
+A project turns on bot protection for an action by listing its token in `laioutrrc.json`, with a provider
+app installed. A route stays open to bots until someone adds the check on the server and in the client.
+
+```ts
+// ✘ src/module.ts, called with $fetch from the form
+addServerHandler({ route: '/api/app-acme/contact', method: 'post', handler });
+
+// ✅ src/runtime/shared/tokens/contact.ts, called with useMutationAction(ContactSubmitAction)
+export const ContactSubmitAction = defineActionToken('acme/contact/submit', { input: ContactInput });
+```
+
+Register a route only for what an action cannot do: webhooks, OAuth callbacks and other URLs the browser
+navigates to, files and feeds, and `GET` responses a shared cache should keep. See
+[Best Practice](https://docs.laioutr.com/apps/app-development/best-practice).
+
 ### Paths the app owns
 
 Every URL an app owns is namespaced under `/app-<name>/`, where `<name>` is the app segment of the
