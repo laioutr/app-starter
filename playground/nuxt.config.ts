@@ -14,7 +14,6 @@ laioutrrc.laioutr.projectSecretKey = false;
 export default defineNuxtConfig({
   modules: [
     srcModule,
-    '@pinia/nuxt', // Added to show in devtools
     '@laioutr-core/frontend-core',
     '@laioutr-core/devtools',
   ],
