@@ -8,6 +8,9 @@ node_modules
 # Logs
 *.log*
 
+# TypeScript build info, written by `pnpm test:types`
+*.tsbuildinfo
+
 # Temp directories
 .temp
 .tmp
