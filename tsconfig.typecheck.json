@@ -1,0 +1,6 @@
+{
+  // The module's app code, its Nitro code and the playground resolve `#imports` differently, so they are
+  // three projects. `vue-tsc -b` checks all of them in one run.
+  "files": [],
+  "references": [{ "path": "./tsconfig.json" }, { "path": "./src/runtime/server/tsconfig.json" }, { "path": "./playground/tsconfig.json" }]
+}

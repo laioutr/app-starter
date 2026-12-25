@@ -19,7 +19,7 @@ which that command generates. Without it the import resolver cannot read any pat
 every import as unresolved — hundreds of errors that are pure artifact.
 
 ```bash
-pnpm test:types                            # vue-tsc over the module and the playground
+pnpm test:types                            # vue-tsc: the module's app and server code and the playground, one build
 pnpm vitest run src/path/to/file.test.ts   # a single suite
 ```
 
